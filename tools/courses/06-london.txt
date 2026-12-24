@@ -1,0 +1,25 @@
+@course london | London System | w | d4 | One reliable setup against almost everything.
+@about You develop the bishop to f4 before closing the chain with e3. The structure of d4, e3 and c3 is hard to crack, and the plans repeat from game to game.
+@plan The pyramid | Pawns on c3, d4 and e3 with the bishop outside on f4.
+@plan Ne5 and the attack | A knight on e5 with Bd3 and Qf3 creates quick kingside chances.
+@plan Watch b2 | When Black plays ...Qb6, answer with Qb3 or Nc3 ideas.
+
+@line Main setup against ...d5 | 5 | The structure you will reach most.
+1. d4 d5 2. Bf4 {Out before e3 closes the diagonal.} Nf6 3. e3 c5 4. c3 {Supports d4.} Nc6 5. Nd2 {Flexible. The other knight goes to f3.} e6 6. Ngf3 Bd6 7. Bg3 {Lets Black trade only on your terms.} O-O 8. Bd3 {Looks at h7.} b6 9. e4 {The well-prepared break. Your pieces are ready, so opening the centre favours you.}
+
+@line Early ...Qb6 | 4 | The most annoying try. You offer a queen trade.
+1. d4 d5 2. Bf4 c5 3. e3 Nc6 4. c3 Qb6 {Hits b2.} {? Black attacks b2. What is the steady answer?} 5. Qb3 {Protects b2 and offers a trade that opens your a-file.} c4 6. Qc2 {Don't trade after ...c4. Now ...Bf5 can be met by Qxf5.} g6 7. Nd2 {Prepares e4 or b3 to break Black's chain.}
+
+@line Against the King's Indian setup | 4 | Black fianchettoes. You stay solid.
+1. d4 Nf6 2. Bf4 g6 3. e3 Bg7 4. Nf3 O-O 5. Be2 d6 6. h3 {Gives the bishop a home on h2.} Nbd7 7. O-O {Solid. You can play c4 or a4 for queenside space.} Qe8 8. c4 {Take space before ...e5 arrives.} e5 9. Bh2 {The bishop stays safe and useful.}
+
+@line Symmetrical: ...Bf5 | 3 | Black copies you. Hit b7 with the queen.
+1. d4 d5 2. Bf4 Nf6 3. e3 Bf5 {The bishop left c8, so b7 is weaker.} {? Black's bishop has left the queenside. How do you use that?} 4. c4 {Open the c-file and prepare Qb3.} e6 5. Qb3 {Hits b7.} Nc6 {A sharp reply.} 6. a3 {Patience. 6.Qxb7 Nb4 is risky, so take b4 away first. Now b7 really hangs.}
+
+@idea Bf4 | The bishop gets outside the pawn chain first. Everything else in the London is built around this.
+@idea e3 | The pyramid's base. It holds d4 and opens the other bishop.
+@idea c3 | d4 can't be shaken now, and your queen gets access to b3 and c2.
+@idea e4 | The London isn't only a waiting system. Once your pieces stand behind it, e4 opens the game while you are better developed.
+@idea Qb3 | You guard b2 by hitting back. A trade gives your rook the a-file.
+@idea Bd3 | It aims straight at h7, the usual target of the London attack.
+@idea h3 | Your key bishop gets an escape square, so Black can't trade it with ...Nh5.
