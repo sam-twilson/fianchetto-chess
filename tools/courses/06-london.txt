@@ -5,7 +5,7 @@
 @plan Watch b2 | When Black plays ...Qb6, answer with Qb3 or Nc3 ideas.
 
 @line Main setup against ...d5 | 5 | The structure you will reach most.
-1. d4 d5 2. Bf4 {Out before e3 closes the diagonal.} Nf6 3. e3 c5 4. c3 {Supports d4.} Nc6 5. Nd2 {Flexible. The other knight goes to f3.} e6 6. Ngf3 Bd6 7. Bg3 {Lets Black trade only on your terms.} O-O 8. Bd3 {Looks at h7.} b6 9. e4 {The well-prepared break. Your pieces are ready, so opening the centre favours you.}
+1. d4 d5 2. Bf4 {Out before e3 closes the diagonal.} Nf6 3. e3 c5 4. c3 {Supports d4.} Nc6 5. Nd2 {Flexible. The other knight goes to f3.} e6 6. Ngf3 Bd6 7. Bg3 {Lets Black trade only on your terms.} O-O 8. Bd3 {Looks at h7.} b6 9. e4 {The well-prepared break. Your pieces are ready, so opening the center favors you.}
 
 @line Early ...Qb6 | 4 | The most annoying try. You offer a queen trade.
 1. d4 d5 2. Bf4 c5 3. e3 Nc6 4. c3 Qb6 {Hits b2.} {? Black attacks b2. What is the steady answer?} 5. Qb3 {Protects b2 and offers a trade that opens your a-file.} c4 6. Qc2 {Don't trade after ...c4. Now ...Bf5 can be met by Qxf5.} g6 7. Nd2 {Prepares e4 or b3 to break Black's chain.}

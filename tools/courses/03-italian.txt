@@ -13,16 +13,16 @@
 @line Two Knights: Fried Liver Attack | 3 | The famous knight sacrifice when Black recaptures on d5.
 1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Nxd5 {The natural move, and a mistake.} {? Black recaptured on d5. Find the famous sacrifice.} 6. Nxf7 {The king is dragged out into the open.} Kxf7 7. Qf3+ {Hits the king and the d5 knight.} Ke6 {Forced if Black wants to keep the piece.} 8. Nc3 {Pile up on the pinned knight.} Nb4 9. O-O {Bring the rook too. Black's king is in great danger.}
 
-@line Evans Gambit | 3 | Give a pawn for time and a big centre.
-1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 {The Evans. You buy time with a pawn.} Bxb4 5. c3 {Hit the bishop and prepare d4.} Ba5 6. d4 {Take the whole centre.} exd4 7. O-O {King safe, rook ready for e1.} Nge7 8. cxd4 {A full pawn centre.} d5 9. exd5 Nxd5 10. Qb3 {Hits d5 and f7.}
+@line Evans Gambit | 3 | Give a pawn for time and a big center.
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 {The Evans. You buy time with a pawn.} Bxb4 5. c3 {Hit the bishop and prepare d4.} Ba5 6. d4 {Take the whole center.} exd4 7. O-O {King safe, rook ready for e1.} Nge7 8. cxd4 {A full pawn center.} d5 9. exd5 Nxd5 10. Qb3 {Hits d5 and f7.}
 
 @line Hungarian: 3...Be7 | 2 | Black avoids theory and gives you space.
-1. e4 e5 2. Nf3 Nc6 3. Bc4 Be7 {Passive.} 4. d4 {Take the centre when nobody stops you.} d6 5. O-O Nf6 6. Nc3 {Easy development with more room.}
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Be7 {Passive.} 4. d4 {Take the center when nobody stops you.} d6 5. O-O Nf6 6. Nc3 {Easy development with more room.}
 
 @idea Bc4 | f7 is defended only by the king. Most of your tactical chances come from that fact.
-@idea c3 | You are preparing d4. A pawn centre backed by c3 gives you space and takes d4 away from Black's knight.
-@idea d4 | The centre opens while your bishop already looks at f7, so your pieces reach their targets first.
+@idea c3 | You are preparing d4. A pawn center backed by c3 gives you space and takes d4 away from Black's knight.
+@idea d4 | The center opens while your bishop already looks at f7, so your pieces reach their targets first.
 @idea Ng5 | You break a rule by moving a piece twice, because f7 can't easily be defended.
-@idea O-O | The king is safe and the rook can support the centre from e1.
+@idea O-O | The king is safe and the rook can support the center from e1.
 @idea d3 | You choose a slow build-up. The tension stays, and you can prepare d4 or a kingside knight tour.
 @idea Re1 | The rook backs up e4, which frees the b1 knight for its trip through f1 to g3.

@@ -32,7 +32,7 @@ function pathsHtml(p, base) {
     const cmp = !mine || x.san === p.mine ? '' : Math.abs(d) <= 15 ? 'About as good as your move.' : d > 0 ? 'A little stronger than your move.' : 'A little less precise than your move.';
     return `<li class="path"><div class="row"><b>${esc(label(p.fen, x.san))}</b>${x.san === p.mine ? '<span class="tag you">Your move</span>' : ''}${b ? '<span class="tag bk">In the course</span>' : ''}<span class="kick">${fmtScore(x.cp * (turnOf(p.fen) === 'w' ? 1 : -1))}</span></div>${nm ? `<p class="kick">${esc(nm.name)}</p>` : ''}<p>${esc(idea)} ${cmp}</p><p class="cont">${esc(sanLine(x.line.slice(0, 5)))}</p><div class="row"><button class="btn sm" type="button" data-act="peek" data-p="${base}" data-san="${esc(x.san)}">Show on board</button><button class="btn sm" type="button" data-act="branch" data-p="${base}" data-san="${esc(x.san)}">Explore this path</button></div></li>`;
   };
-  return `<div><h3>The good paths at move ${p.fen.split(' ')[5]}</h3><p class="kick">Plus scores favour White, minus scores favour Black, in pawns.</p><ul class="list">${(fine ? [mine] : []).concat(others).map(row).join('')}</ul></div>`;
+  return `<div><h3>The good paths at move ${p.fen.split(' ')[5]}</h3><p class="kick">Plus scores favor White, minus scores favor Black, in pawns.</p><ul class="list">${(fine ? [mine] : []).concat(others).map(row).join('')}</ul></div>`;
 }
 /* plays a path on the board, then waits for "Back" */
 function peek(fen, sans, side, back) {

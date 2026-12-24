@@ -20,9 +20,9 @@ Edit or add a text file in `tools/courses`, then run:
 
 The script checks that every move is legal and rewrites `data/courses.js`.
 
-## Credits and licences
+## Credits and licenses
 
-| Part | Source | Licence |
+| Part | Source | License |
 |---|---|---|
 | Engine | Stockfish 18 lite, via the `stockfish` npm package (Nathan Rugg), https://github.com/nmrugg/stockfish.js | GPL-3.0, text in `vendor/licenses` |
 | Rules | chess.js 0.10.3, Jeff Hlywa | BSD-2-Clause |

@@ -47,7 +47,7 @@ const Names = {
   }
 };
 
-/* A book is a graph keyed by position, so transpositions are recognised. */
+/* A book is a graph keyed by position, so transpositions are recognized. */
 const Books = {
   cache: {},
   course(id) { return COURSES.find(c => c.id === id); },

@@ -1,16 +1,16 @@
-@course french | French Defence | b | e4 | A solid wall and a well-timed ...c5.
-@about You meet 1.e4 with ...e6 and ...d5. The centre often locks, and you attack White's d4 pawn with ...c5, ...Nc6 and ...Qb6.
+@course french | French Defense | b | e4 | A solid wall and a well-timed ...c5.
+@about You meet 1.e4 with ...e6 and ...d5. The center often locks, and you attack White's d4 pawn with ...c5, ...Nc6 and ...Qb6.
 @plan Hit d4 | ...c5, ...Nc6, ...Qb6 and ...Nge7 to f5 all target the same pawn.
 @plan The bad bishop | Your c8 bishop is hemmed in. Look for ...b6 with ...Ba6, or ...Bd7 to b5.
 @plan ...f6 later | Once castled, ...f6 breaks White's e5 pawn.
 
 @line Advance Variation | 5 | White gains space. You attack d4 from move three.
-1. e4 e6 2. d4 d5 {Challenge the centre immediately.} 3. e5 {? White closed the centre. Which pawn break hits the base of the chain?} c5 {Attack the base of the pawn chain.} 4. c3 Nc6 5. Nf3 Qb6 {More pressure on d4 and b2.} 6. a3 {White plans b4.} c4 {Stops b4 and grips b3.} 7. Nbd2 Na5 {Controls b3.} 8. Be2 Bd7 {Prepares long castling or ...Ne7.}
+1. e4 e6 2. d4 d5 {Challenge the center immediately.} 3. e5 {? White closed the center. Which pawn break hits the base of the chain?} c5 {Attack the base of the pawn chain.} 4. c3 Nc6 5. Nf3 Qb6 {More pressure on d4 and b2.} 6. a3 {White plans b4.} c4 {Stops b4 and grips b3.} 7. Nbd2 Na5 {Controls b3.} 8. Be2 Bd7 {Prepares long castling or ...Ne7.}
 
 @line Winawer: 3.Nc3 Bb4 | 4 | Sharp: you give up a bishop for structure.
 1. e4 e6 2. d4 d5 3. Nc3 Bb4 {Pins the knight and hits e4.} 4. e5 c5 {Attack d4 as always.} 5. a3 Bxc3+ {Damages White's pawns.} 6. bxc3 Ne7 {Flexible: heading for f5 or c6.} 7. Nf3 b6 {Prepares ...Ba6 to trade the bad bishop.} 8. Bb5+ Bd7 {Offer a trade.} 9. Bd3 Ba4 {Clamps down on White's queenside.}
 
-@line Tarrasch: 3.Nd2 | 4 | White avoids the pin. You open the centre.
+@line Tarrasch: 3.Nd2 | 4 | White avoids the pin. You open the center.
 1. e4 e6 2. d4 d5 3. Nd2 c5 {With no knight on c3, d5 is under less pressure.} 4. exd5 Qxd5 {Avoids an isolated pawn. No knight on c3 can hit your queen.} 5. Ngf3 cxd4 6. Bc4 Qd6 {A good square for the queen.} 7. O-O Nf6 8. Nb3 Nc6 {Hold d4 while developing.} 9. Nbxd4 Nxd4 10. Nxd4 a6 {Stops Nb5 and prepares ...b5 or ...Qc7.}
 
 @line Exchange Variation | 4 | Symmetrical. Develop actively and castle.

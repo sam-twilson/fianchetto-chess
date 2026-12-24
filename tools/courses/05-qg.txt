@@ -1,19 +1,19 @@
-@course qg | Queen's Gambit | w | d4 | Offer a wing pawn to win the centre.
+@course qg | Queen's Gambit | w | d4 | Offer a wing pawn to win the center.
 @about 2.c4 challenges d5 at once. It isn't a true gambit, because Black can rarely hold the pawn. You get steady pressure and clear plans.
 @plan Minority attack | In the Exchange structure, b4 and b5 create a weak pawn on c6.
 @plan Use the c-file | After trades on d5, your rooks belong on c1 and d1.
 @plan e4 when ready | A well prepared e4 break is the most direct way to open the game.
 
 @line Declined: Exchange Variation | 5 | A clear structure with an easy plan.
-1. d4 d5 2. c4 {Offers a wing pawn to pull Black off the centre.} e6 3. Nc3 Nf6 4. cxd5 {Fix the structure early.} exd5 5. Bg5 {Pin and develop outside the pawn chain.} c6 6. e3 {Opens the way for Bd3.} Be7 7. Bd3 {Stops ...Bf5.} O-O 8. Qc2 {Looks at h7 and connects towards castling.} Nbd7 9. Nge2 {Flexible. The knight can go to g3.} Re8 10. O-O {Next: Rab1 and b4 for the minority attack, or f3 and e4.}
+1. d4 d5 2. c4 {Offers a wing pawn to pull Black off the center.} e6 3. Nc3 Nf6 4. cxd5 {Fix the structure early.} exd5 5. Bg5 {Pin and develop outside the pawn chain.} c6 6. e3 {Opens the way for Bd3.} Be7 7. Bd3 {Stops ...Bf5.} O-O 8. Qc2 {Looks at h7 and connects toward castling.} Nbd7 9. Nge2 {Flexible. The knight can go to g3.} Re8 10. O-O {Next: Rab1 and b4 for the minority attack, or f3 and e4.}
 
-@line Accepted | 4 | Black takes on c4. Take the centre, then win the pawn back.
-1. d4 d5 2. c4 dxc4 3. Nf3 {Stops ...e5 for now.} Nf6 4. e3 {Opens the bishop to win c4 back.} e6 5. Bxc4 {Material is level and you are well developed.} c5 6. O-O a6 7. dxc5 {A quiet line that keeps easy play.} Bxc5 8. Qxd8+ Kxd8 9. Be2 {A small edge: Black's king is still in the centre.}
+@line Accepted | 4 | Black takes on c4. Take the center, then win the pawn back.
+1. d4 d5 2. c4 dxc4 3. Nf3 {Stops ...e5 for now.} Nf6 4. e3 {Opens the bishop to win c4 back.} e6 5. Bxc4 {Material is level and you are well developed.} c5 6. O-O a6 7. dxc5 {A quiet line that keeps easy play.} Bxc5 8. Qxd8+ Kxd8 9. Be2 {A small edge: Black's king is still in the center.}
 
-@line Slav Defence | 4 | Solid Black. You win the c4 pawn back and take space.
+@line Slav Defense | 4 | Solid Black. You win the c4 pawn back and take space.
 1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 dxc4 5. a4 {Stops ...b5.} Bf5 6. e3 {Prepare to recapture on c4.} e6 7. Bxc4 Bb4 8. O-O {King safe. Now you aim for e4.} O-O 9. Qe2 {Prepares e4.}
 
-@line Tarrasch Defence | 3 | Black accepts an isolated pawn. You aim at it.
+@line Tarrasch Defense | 3 | Black accepts an isolated pawn. You aim at it.
 1. d4 d5 2. c4 e6 3. Nc3 c5 4. cxd5 {Give Black the isolated pawn.} exd5 5. Nf3 Nc6 6. g3 {The bishop on g2 points at d5.} Nf6 7. Bg2 Be7 8. O-O O-O 9. dxc5 {Now d5 is isolated.} Bxc5 10. Bg5 {Attack a defender of d5.}
 
 @line Albin Counter-Gambit | 2 | A tricky gambit. Don't fall for the trap.
@@ -22,9 +22,9 @@
 @line Baltic: 2...Bf5 | 2 | Black develops the bishop early. Take and expand.
 1. d4 d5 2. c4 Bf5 3. cxd5 {The critical reply.} Bxb1 4. Qa4+ {The key in-between check, before you recapture on b1.} c6 5. Rxb1 {Now Black must win the pawn back.} Qxd5 6. Nf3 {You have the bishop pair and an easy game.}
 
-@idea c4 | You trade a wing pawn for influence over d5. If Black's d-pawn leaves, you can take the whole centre.
+@idea c4 | You trade a wing pawn for influence over d5. If Black's d-pawn leaves, you can take the whole center.
 @idea cxd5 | You fix the structure. From here the minority attack with b4 and b5 is a plan you can use in many games.
-@idea Bg5 | The pinned knight defends d5, so pinning it adds pressure to the centre.
+@idea Bg5 | The pinned knight defends d5, so pinning it adds pressure to the center.
 @idea Bxc4 | The pawn is back and your bishop is active. That is why Black rarely keeps the gambit pawn.
 @idea e3 | You open the light-squared bishop and keep d4 firm.
 @idea Bd3 | The bishop controls f5 and points at h7, which supports a later kingside attack.

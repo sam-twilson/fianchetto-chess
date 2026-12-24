@@ -26,7 +26,7 @@ const Engine = {
       document.head.append(s);
     }).catch(e => { this.failed = true; throw e; });
   },
-  /* opts: depth, ms, multi, elo, onInfo, tag. Resolves to [{cp, mate, pv}] from the side to move, or null if cancelled. */
+  /* opts: depth, ms, multi, elo, onInfo, tag. Resolves to [{cp, mate, pv}] from the side to move, or null if canceled. */
   async go(fen, opts = {}) {
     await this.init();
     return new Promise(res => { this.queue.push({ fen, opts, res, out: [] }); this.pump(); });

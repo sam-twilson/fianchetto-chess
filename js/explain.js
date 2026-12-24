@@ -32,9 +32,9 @@ const Explain = (() => {
       const net = VAL[m.captured] - see(g, m.to), safe = !g.moves({ verbose: true }).some(x => x.to === m.to);
       does.push(`Takes the ${NAME[m.captured]} on ${m.to}` + (safe ? ', and nothing can recapture.' : net < 0 ? '. It gives up material on purpose, so look for the follow-up.' : net === 0 ? ', offering a trade.' : '.'));
     } else if (m.piece === 'p') {
-      if (/^[de][45]$/.test(m.to)) does.push('Claims space in the centre.');
+      if (/^[de][45]$/.test(m.to)) does.push('Claims space in the center.');
       else if ('bg'.includes(m.to[0]) && (me === 'w' ? '3' : '6') === m.to[1] && ['n', 'b'].includes((g.get(m.to[0] + (me === 'w' ? '2' : '7')) || g.get((m.to[0] === 'g' ? 'f' : 'c') + home) || {}).type)) does.push('Makes room for a bishop on the long diagonal.');
-      else if (attacks(g, m.to).some(t => /^[de][45]$/.test(t))) does.push(`Fights for the centre by controlling ${list(attacks(g, m.to).filter(t => /^[c-f][45]$/.test(t)))}.`);
+      else if (attacks(g, m.to).some(t => /^[de][45]$/.test(t))) does.push(`Fights for the center by controlling ${list(attacks(g, m.to).filter(t => /^[c-f][45]$/.test(t)))}.`);
       else does.push('Gains space and takes squares away from the other side.');
     } else if ('nb'.includes(m.piece) && m.from[1] === home) does.push(`Develops the ${NAME[m.piece]} from the back rank.`);
     else if (m.piece === 'r' && !all.some(s => s[0] === m.to[0] && (g.get(s) || {}).type === 'p' && g.get(s).color === me)) does.push('Puts the rook on an open file.');
