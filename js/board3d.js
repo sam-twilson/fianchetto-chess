@@ -12,7 +12,7 @@ class View3D {
     const frame = new T.Mesh(new T.BoxGeometry(9, .5, 9), mat(0x4a291a, { roughness: .5 })); frame.position.y = -.31; frame.receiveShadow = true; s.add(frame);
     this.tiles = {}; const g = new T.BoxGeometry(1, .1, 1);
     for (let x = 0; x < 8; x++) for (let y = 0; y < 8; y++) { const t = new T.Mesh(g, ((x + y) % 2 ? this.m.l : this.m.d).clone()); t.position.set(x - 3.5, -.05, 3.5 - y); t.receiveShadow = true; t.userData.s = 'abcdefgh'[x] + (y + 1); s.add(t); this.tiles[t.userData.s] = t; }
-    this.labels(); this.geo = {}; this.live = {}; this.fx = new T.Group(); this.ar = new T.Group(); s.add(this.fx, this.ar);
+    this.labels(); this.geo = {}; this.live = {}; this.fx = new T.Group(); this.ar = new T.Group(); this.mine = new T.Group(); s.add(this.fx, this.ar, this.mine);
     this.yaw = 0; this.pitch = .98; this.dist = 1; this.side = null; this.anim = []; this.ray = new T.Raycaster();
     new ResizeObserver(() => this.size()).observe(this.el); this.input();
   }
@@ -69,12 +69,14 @@ class View3D {
     this.clear(this.fx); this.arrows(st.arrows); this.draw();
   }
   clear(g) { g.children.slice().forEach(c => { g.remove(c); c.geometry.dispose(); }); }
-  arrows(as) {
-    this.clear(this.ar); const T = THREE, C = { best: 0xe4512f, alt: 0xf0c674, opp: 0x7fa6c9, eng: 0x6fbf8b };
+  sq(e) { return this.sqAt(e); }
+  user(list) { this.arrows(list, this.mine); this.draw(); }
+  arrows(as, group = this.ar) {
+    this.clear(group); const T = THREE, C = { 'u-gold': 0xffa500, 'u-green': 0x4caf50, 'u-red': 0xe53935, 'u-blue': 0x3d9be9, best: 0xe4512f, alt: 0xf0c674, opp: 0x7fa6c9, eng: 0x6fbf8b };
     as.forEach(a => {
       const [x1, z1] = this.pos(a.from), [x2, z2] = this.pos(a.to), A = new T.Vector3(x1, .12, z1), B = new T.Vector3(x2, .12, z2), mid = A.clone().add(B).multiplyScalar(.5); mid.y = .7 + A.distanceTo(B) * .16;
-      const m = new T.MeshBasicMaterial({ color: C[a.kind] || C.alt, transparent: true, opacity: a.dim ? .5 : .92 }), c = new T.QuadraticBezierCurve3(A, mid, B);
-      this.ar.add(new T.Mesh(new T.TubeGeometry(c, 24, a.dim ? .03 : .05, 8), m)); const r = new T.Mesh(new T.TorusGeometry(.33, a.dim ? .025 : .045, 8, 32), m); r.rotation.x = Math.PI / 2; r.position.set(x2, .04, z2); this.ar.add(r);
+      const m = new T.MeshBasicMaterial({ color: new T.Color(C[a.kind] || C.alt).convertSRGBToLinear(), transparent: true, opacity: a.dim ? .5 : .92 }), c = new T.QuadraticBezierCurve3(A, mid, B);
+      if (a.from !== a.to) group.add(new T.Mesh(new T.TubeGeometry(c, 24, a.dim ? .03 : .05, 8), m)); const r = new T.Mesh(new T.TorusGeometry(.33, a.dim ? .025 : .045, 8, 32), m); r.rotation.x = Math.PI / 2; r.position.set(x2, .04, z2); group.add(r);
     });
   }
   select(s, ms) {

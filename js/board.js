@@ -7,16 +7,40 @@ class Board {
     this.sel = null; this.onMove = () => {}; this.promo = $('#promo');
     this.v2 = new View2D(this); this.v3 = null; this.view = this.v2; this.v2.show(true); this.cursor = null;
     host.addEventListener('keydown', e => this.keys(e));
+    this.shapes = []; this.pen = false;
+    host.addEventListener('contextmenu', e => e.preventDefault());
+    host.addEventListener('pointerdown', e => this.penDown(e), true);
   }
   set(o) {
-    Object.assign(this.st, o); this.g = new Chess(this.st.fen); this.sel = null; this.view.render(this.st, this.g);
+    if (o.fen && o.fen !== this.st.fen) this.shapes = [];
+    Object.assign(this.st, o); this.g = new Chess(this.st.fen); this.sel = null; this.view.render(this.st, this.g); this.view.user(this.shapes);
   }
+  /* Your own arrows and circles: right-drag, or left-drag while the Draw button is on. A plain click clears them. */
+  penDown(e) {
+    if (!this.promo.hidden) return;
+    if (e.button !== 2 && !(this.pen && e.button === 0)) { if (e.button === 0) this.wipe(); return; }
+    e.preventDefault(); e.stopPropagation(); const from = this.view.sq(e); if (!from) return;
+    const kind = e.ctrlKey ? 'u-red' : e.shiftKey ? 'u-green' : e.altKey ? 'u-blue' : 'u-gold', h = this.host; let to = from;
+    try { h.setPointerCapture(e.pointerId); } catch (_) { /* synthetic pointer */ }
+    const show = () => this.view.user(this.shapes.concat({ from, to, kind }));
+    const mv = e => { const s = this.view.sq(e); if (s !== to) { to = s; if (to) show(); else this.view.user(this.shapes); } };
+    const up = e => {
+      ['pointermove', 'pointerup', 'pointercancel'].forEach(t => h.removeEventListener(t, t === 'pointermove' ? mv : up));
+      if (e.type === 'pointerup' && to) {
+        const i = this.shapes.findIndex(a => a.from === from && a.to === to), old = i < 0 ? null : this.shapes.splice(i, 1)[0];
+        if (!old || old.kind !== kind) this.shapes.push({ from, to, kind });
+      }
+      this.view.user(this.shapes);
+    };
+    h.addEventListener('pointermove', mv); h.addEventListener('pointerup', up); h.addEventListener('pointercancel', up); show();
+  }
+  wipe() { if (this.shapes.length) { this.shapes = []; this.view.user(this.shapes); } }
   mode(m) {
     if (m === '3d' && !this.v3) {
       if (!window.THREE) return false;
       try { this.v3 = new View3D(this); } catch (e) { console.warn(e); this.v3 = null; return false; }
     }
-    this.view.show(false); this.view = m === '3d' ? this.v3 : this.v2; this.view.show(true); this.host.dataset.view = m; this.g && this.view.render(this.st, this.g); return true;
+    this.view.show(false); this.view = m === '3d' ? this.v3 : this.v2; this.view.show(true); this.host.dataset.view = m; if (this.g) { this.view.render(this.st, this.g); this.view.user(this.shapes); } return true;
   }
   can(s) { const p = this.g.get(s); return p && p.color === this.g.turn() && (this.st.movable === 'both' || this.st.movable === p.color); }
   targets(s) { return this.can(s) ? this.g.moves({ square: s, verbose: true }) : []; }
@@ -47,7 +71,7 @@ class Board {
       this.cursor = [x, y]; const s = 'abcdefgh'[x] + (y + 1), p = this.g.get(s); this.view.focus(s);
       $('#live').textContent = s + (p ? `, ${p.color === 'w' ? 'white' : 'black'} ${PNAME[p.type]}` : ', empty');
     } else if ((e.key === 'Enter' || e.key === ' ') && this.cursor && e.target === this.host) { e.preventDefault(); this.tap('abcdefgh'[this.cursor[0]] + (this.cursor[1] + 1)); }
-    else if (e.key === 'Escape') this.pickSel(null);
+    else if (e.key === 'Escape') { this.pickSel(null); this.wipe(); }
   }
 }
 
@@ -70,8 +94,8 @@ function diffPieces(live, g, last) {
 class View2D {
   constructor(b) {
     this.b = b; this.el = document.createElement('div'); this.el.className = 'b2';
-    this.el.innerHTML = '<div class="sqs"></div><div class="pcs"></div><svg class="arr" viewBox="0 0 8 8" aria-hidden="true"></svg>';
-    b.host.append(this.el); this.live = {}; this.side = null; [this.sqs, this.pcs, this.svg] = this.el.children;
+    this.el.innerHTML = '<div class="sqs"></div><div class="pcs"></div><svg class="arr" viewBox="0 0 8 8" aria-hidden="true"></svg><svg class="arr" viewBox="0 0 8 8" aria-hidden="true"></svg>';
+    b.host.append(this.el); this.live = {}; this.side = null; [this.sqs, this.pcs, this.svg, this.mine] = this.el.children;
     this.el.addEventListener('pointerdown', e => this.down(e));
   }
   show(v) { this.el.hidden = !v; if (v) { Object.values(this.live).forEach(p => p.el.remove()); this.live = {}; } }
@@ -102,6 +126,16 @@ class View2D {
     this.svg.innerHTML = as.map(a => {
       const [x1, y1] = c(a.from), [x2, y2] = c(a.to), L = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L, uy = (y2 - y1) / L, w = a.dim ? .06 : .085, h = a.dim ? .24 : .32, ex = x2 - ux * .12, ey = y2 - uy * .12, bx = ex - ux * h, by = ey - uy * h, sx = x1 + ux * .3, sy = y1 + uy * .3, nx = -uy, ny = ux, p = (x, y, k) => `${(x + nx * k).toFixed(3)} ${(y + ny * k).toFixed(3)}`;
       return `<path class="${a.kind || ''}${a.dim ? ' dim' : ''}" d="M${p(sx, sy, w)}L${p(bx, by, w)}L${p(bx, by, h * .62)}L${p(ex, ey, 0)}L${p(bx, by, -h * .62)}L${p(bx, by, -w)}L${p(sx, sy, -w)}Z"/>`;
+    }).join('');
+  }
+  /* arrows you draw: knight moves bend, like the piece does */
+  user(list) {
+    const c = s => this.at(s).map(v => v + .5);
+    this.mine.innerHTML = list.map(a => {
+      const [x1, y1] = c(a.from), [x2, y2] = c(a.to); if (a.from === a.to) return `<circle class="${a.kind}" cx="${x1}" cy="${y1}" r=".45"/>`;
+      const dx = x2 - x1, dy = y2 - y1, kn = Math.abs(dx * dy) === 2, [mx, my] = kn ? (Math.abs(dx) > Math.abs(dy) ? [x2, y1] : [x1, y2]) : [x1, y1];
+      const L = Math.hypot(x2 - mx, y2 - my), ux = (x2 - mx) / L, uy = (y2 - my) / L, bx = x2 - ux * .36, by = y2 - uy * .36, sL = Math.hypot(mx - x1, my - y1), [sx, sy] = kn ? [x1 + (mx - x1) / sL * .3, y1 + (my - y1) / sL * .3] : [x1 + ux * .3, y1 + uy * .3];
+      return `<g class="${a.kind}"><path class="ln" d="M${sx} ${sy}${kn ? `L${mx} ${my}` : ''}L${bx} ${by}"/><path class="hd" d="M${x2} ${y2}L${bx - uy * .25} ${by + ux * .25}L${bx + uy * .25} ${by - ux * .25}Z"/></g>`;
     }).join('');
   }
   select(s, ms) { for (const q of this.sqs.children) { const t = q.dataset.s, m = ms.find(m => m.to === t); q.classList.toggle('sel', t === s); q.classList.toggle('dot', !!m && !m.captured); q.classList.toggle('ring', !!m && !!m.captured); } }

@@ -48,7 +48,7 @@ const App = {
   },
   tools(btns) {
     const s = Store.d.set;
-    $('#tools').innerHTML = btns.concat([['view', s.view === '3d' ? '3D on' : '3D', s.view === '3d'], ['look', 'Look'], ['sound', 'Sound', s.sound]]).map(([a, t, p, off, l]) => `<button type="button" data-act="${a}"${l ? ` aria-label="${l}"` : ''}${p === undefined ? '' : ` aria-pressed="${!!p}"`}${off ? ' disabled' : ''}>${t}</button>`).join('');
+    $('#tools').innerHTML = btns.concat([['pen', 'Draw', this.board.pen, false, 'Draw arrows. You can also right-click and drag at any time.'], ['view', s.view === '3d' ? '3D on' : '3D', s.view === '3d'], ['look', 'Look'], ['sound', 'Sound', s.sound]]).map(([a, t, p, off, l]) => `<button type="button" data-act="${a}"${l ? ` aria-label="${l}" title="${l}"` : ''}${p === undefined ? '' : ` aria-pressed="${!!p}"`}${off ? ' disabled' : ''}>${t}</button>`).join('');
   },
   /* cp from White's point of view */
   bar(cp, side = 'w') {
@@ -60,6 +60,7 @@ const App = {
 };
 App.acts = {
   view() { const s = Store.d.set, m = s.view === '3d' ? '2d' : '3d'; if (App.board.mode(m)) { s.view = m; Store.save(); Look.apply(); } else App.banner('This browser can’t draw the 3D board. <button class="btn sm" type="button" data-act="nobanner">OK</button>'); App.mod.toolbar(); },
+  pen() { App.board.pen = !App.board.pen; App.mod.toolbar(); },
   sound() { Store.d.set.sound = !Store.d.set.sound; Store.save(); App.mod.toolbar(); click(); },
   nobanner() { App.banner(null); },
   pin(d) { const p = Store.d.pins, i = p.indexOf(+d.i); if (i < 0) p.push(+d.i); else p.splice(i, 1); Store.save(); Home.found(); Home.pinned(); },
@@ -95,10 +96,10 @@ const Home = {
   render() {
     const [a, b, ...rest] = COURSES, tried = Object.keys(Store.d.mastery).length;
     const f = c => `<article class="fc">${this.tab(c.id)}<div class="tx"><p class="kick">You play ${sideName(c.side)}</p><h2>${esc(c.name)}</h2><p>${esc(c.tag)}</p>${this.meter(c.id)}<div class="row"><a class="btn pri" href="#practice/${c.id}">Practice</a><a class="btn" href="#explore/${c.id}">Explore</a><a class="btn" href="#puzzles/${c.id}">Puzzles</a></div></div></article>`;
-    $('#home').innerHTML = `<section class="intro"><div><h1>${tried ? 'Welcome back to the board' : 'Learn your openings by playing them'}</h1><p>Explore a line and the ideas behind it. Then practise against an opponent who varies the replies, and solve puzzles from the same positions.</p></div></section>
+    $('#home').innerHTML = `<section class="intro"><div><h1>${tried ? 'Welcome back to the board' : 'Learn your openings by playing them'}</h1><p>Explore a line and the ideas behind it. Then practice against an opponent who varies the replies, and solve puzzles from the same positions.</p></div></section>
     <section class="feat">${f(a)}${f(b)}</section>
     <section><h2>More openings to learn</h2><div class="lib" style="margin-top:18px">${rest.map(c => { const s = Books.stats(c.id); return `<article>${this.tab(c.id)}<div><h3>${esc(c.name)}</h3><p>As ${sideName(c.side)}. ${s.tried ? `${s.known} of ${s.total} moves known.` : esc(c.tag)}</p><div class="row"><a class="ghost" href="#explore/${c.id}">Explore</a><a class="ghost" href="#practice/${c.id}">Practice</a></div></div></article>`; }).join('')}</div></section>
-    <section class="find"><h2>Find any opening</h2><label for="q" style="color:#e6d5b8">Search ${NAMES.length.toLocaleString('en')} named openings and variations. You can explore or practise each one.</label><input id="q" type="search" placeholder="Try Vienna, Dutch, B90 or Smith-Morra" autocomplete="off"><ul id="found"></ul><div id="pinned"></div></section>
+    <section class="find"><h2>Find any opening</h2><label for="q" style="color:#e6d5b8">Search ${NAMES.length.toLocaleString('en')} named openings and variations. You can explore or practice each one.</label><input id="q" type="search" placeholder="Try Vienna, Dutch, B90 or Smith-Morra" autocomplete="off"><ul id="found"></ul><div id="pinned"></div></section>
     <section class="foot"><span>Progress is saved in this browser.</span><button class="ghost" type="button" data-act="wipe">Erase progress</button><span>Opening names and puzzles: Lichess (CC0). Engine: Stockfish (GPL). Piece artists and licences are in the README.</span></section>`;
     $('#q').addEventListener('input', () => this.found()); this.pinned();
   },

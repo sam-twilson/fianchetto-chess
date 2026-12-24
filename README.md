@@ -7,6 +7,8 @@ Double-click `index.html` to open it. It needs no install and works offline. Pro
 - **Puzzles**: key ideas from the lines, plus tactics from real games in the same openings.
 - **Home**: nine prepared courses, and a search over 3,865 named openings.
 
+Draw arrows: right-click and drag from one square to another. Right-click a square to circle it, repeat to remove, left-click to clear. Hold Ctrl for red, Shift for green or Alt for blue. On a touchscreen, use the Draw button.
+
 Keyboard: left and right arrows step through moves in Explore. With the board focused, Shift + arrows move a cursor and Enter picks a piece or square.
 
 ## Add or change lines

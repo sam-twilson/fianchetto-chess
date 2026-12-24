@@ -156,7 +156,7 @@ const Practice = {
     ${this.opt === 'one' ? `<label class="f" for="pl">Line<select id="pl" data-chg="line">${b.lines.map(l => `<option value="${l.li}"${l.li === this.only ? ' selected' : ''}>${esc(l.name)}</option>`).join('')}</select></label>` : ''}` : `<label class="f" for="sd">You play<select id="sd" data-chg="side"><option value="w"${this.side === 'w' ? ' selected' : ''}>White</option><option value="b"${this.side === 'b' ? ' selected' : ''}>Black</option></select></label><p class="kick">This opening has named lines but no written notes. Any sound move counts, and Stockfish explains the rest.</p>`}
     <label class="c"><input type="checkbox" data-chg="surprise"${Store.d.set.surprise ? ' checked' : ''}><span>Surprise me<small>Now and then the opponent leaves the prepared lines and you have to work it out.</small></span></label>
     <label class="f" for="el">Stockfish strength<select id="el" data-chg="elo">${[[1320, 'Beginner, about 1320'], [1500, 'Club player, about 1500'], [1750, 'Strong club player, about 1750'], [2000, 'Expert, about 2000'], [2300, 'Master, about 2300'], [2600, 'Full strength']].map(([v, n]) => `<option value="${v}"${Store.d.set.elo === v ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
-    <button class="btn pri" type="button" data-act="begin" style="min-height:52px;font-size:18px">Start practising</button>`);
+    <button class="btn pri" type="button" data-act="begin" style="min-height:52px;font-size:18px">Start practicing</button>`);
   }
 };
 Practice.acts = {
